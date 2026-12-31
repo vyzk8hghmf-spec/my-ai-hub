@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172334">
+  <meta name="description" content="你的個人 AI 入口管理中心">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>AI Hub｜個人 AI 工作台</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AI</div>
+      <div><h1>AI Hub</h1><p>你的個人 AI 工作台</p></div>
+    </div>
+    <button id="settingsBtn" class="icon-btn" aria-label="設定" title="設定">⚙</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">PERSONAL AI WORKSPACE</div>
+      <h2>今天想使用哪個 AI？</h2>
+      <p>集中管理入口，直接前往各服務的官方網站。</p>
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜尋 AI 名稱或用途…" autocomplete="off">
+      </label>
+    </section>
+
+    <section class="toolbar" aria-label="篩選">
+      <div id="filters" class="filters">
+        <button class="filter active" data-filter="全部">全部</button>
+        <button class="filter" data-filter="聊天助理">聊天助理</button>
+        <button class="filter" data-filter="搜尋研究">搜尋研究</button>
+        <button class="filter" data-filter="工作與創作">工作與創作</button>
+        <button class="filter" data-filter="其他">其他</button>
+      </div>
+      <button id="favoritesOnly" class="favorite-toggle" aria-pressed="false">☆ 只看收藏</button>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div><h3>AI 服務</h3><p id="resultCount">載入中…</p></div>
+        <span class="section-note">點選卡片前往官方服務 ↗</span>
+      </div>
+      <div id="aiGrid" class="ai-grid"></div>
+      <div id="emptyState" class="empty hidden">找不到符合條件的 AI。試試其他關鍵字。</div>
+    </section>
+
+    <section class="privacy-card">
+      <div class="privacy-icon">♢</div>
+      <div><h3>隱私優先設計</h3>
+        <p>本 App 不要求 AI 帳號密碼、不呼叫 AI API，也不會把你的對話傳到本專案伺服器。登入與對話由各 AI 官方服務處理。</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>AI Hub 個人版 · 入口管理工具</p>
+      <p>服務網址可能變更；使用前請確認網域及官方登入頁。</p>
+    </footer>
+  </main>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-head"><h2>設定</h2><button class="icon-btn" id="closeSettings" aria-label="關閉">✕</button></div>
+    <div class="setting-row"><div><strong>收藏資料</strong><p>收藏只儲存在這台裝置的瀏覽器。</p></div><button id="clearFavorites" class="text-btn">清除收藏</button></div>
+    <div class="setting-row"><div><strong>安裝到主畫面</strong><p>在 iPhone 使用 Safari 開啟此 App，點「分享」→「加入主畫面」。</p></div></div>
+    <div class="setting-row"><div><strong>資料與隱私</strong><p>本專案不使用分析追蹤、不收集帳密。點擊服務後，資料會依該服務的隱私政策處理。</p></div></div>
+    <p class="dialog-foot">版本 1.0.0 · 離線可開啟介面，前往 AI 服務仍需網路。</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
